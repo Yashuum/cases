@@ -525,15 +525,20 @@ function reveal(){
 function updateSelInfo(){}
 
 function updateStats(){
-  let done=0;
-  for(const r of marks)if(r>=1&&r<nR&&has(r))done++;
-  const todo=Math.max(0,total-done);
-  const p=total?Math.round(done/total*1000)/10:0;
-  $('tTotal').textContent=total.toLocaleString();
+  let tot=0,done=0;
+  for(const r of view){
+    if(!has(r))continue;
+    tot++;
+    if(marks.has(r))done++;
+  }
+  const todo=tot-done;
+  const p=tot?Math.round(done/tot*1000)/10:0;
+  const f=filters.size>0||statusF!=='all';
+  $('tTotal').textContent=tot.toLocaleString();
   $('tDone').textContent=done.toLocaleString();
   $('tTodo').textContent=todo.toLocaleString();
   $('barFill').style.width=p+'%';
-  $('pct').textContent=p+'% complete';
+  $('pct').textContent=p+'% complete'+(f?' · filtered view':'');
 }
 
 function updateUndo(){
@@ -636,7 +641,7 @@ function setChips(){
   document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.s===statusF));
 }
 
-function refreshView(){recompute();renderHead();render()}
+function refreshView(){recompute();renderHead();render();updateStats()}
 
 document.addEventListener('keydown',e=>{
   if(!nR)return;
