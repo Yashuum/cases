@@ -156,7 +156,7 @@ kbd{background:#eef2f0;border:1px solid var(--line);border-bottom-width:2px;bord
     </section>
     <section class="card">
       <h3>How to use</h3>
-      <p class="hint">Copy a cell in column B with <kbd>Ctrl</kbd>+<kbd>C</kbd>, then press <kbd>↓</kbd>. It turns green for everyone. Click a cell or drag to select, then use the buttons below to mark or unmark by hand.</p>
+      <p class="hint">Copy a cell in column B with <kbd>Ctrl</kbd>+<kbd>C</kbd>, then press <kbd>↓</kbd> (or <kbd>↑</kbd> if you work upwards). It turns green for everyone. Click a cell or drag to select, then use the buttons below to mark or unmark by hand.</p>
     </section>
     <section class="card">
       <h3>Actions</h3>
@@ -211,7 +211,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 </script>
 <script>
 (function(){
-const DB_URL='https://cc-tracker-9a79e-default-rtdb.firebaseio.com/';
+const DB_URL='https://cc-tracker-9a79e-default-rtdb.firebaseio.com';
 
 const RH=24,RN=56,HEAD=52,MAXC=16384,BL='\u0001';
 const $=id=>document.getElementById(id);
@@ -663,8 +663,8 @@ document.addEventListener('keydown',e=>{
   let h=true;
   switch(k){
     case 'ArrowDown':ctrl?go(view[view.length-1],act.c,{extend:sh}):nav(1,0,true,sh);break;
-    case 'Enter':sh?nav(-1,0,false,false):nav(1,0,true,false);break;
-    case 'ArrowUp':ctrl?go(view[0],act.c,{extend:sh}):nav(-1,0,false,sh);break;
+    case 'Enter':sh?nav(-1,0,true,false):nav(1,0,true,false);break;
+    case 'ArrowUp':ctrl?go(view[0],act.c,{down:true,extend:sh}):nav(-1,0,!sh,sh);break;
     case 'ArrowLeft':nav(0,-1,false,sh);break;
     case 'ArrowRight':nav(0,1,false,sh);break;
     case 'Tab':nav(0,sh?-1:1,false,false);break;
